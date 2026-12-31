@@ -143,6 +143,7 @@ export const projects = [
   },
 ];
 
+// The first role is the large featured card; the rest scroll sideways below it.
 // Cards without points don't flip; add a points list to give a role its details side.
 export const experience = [
   {
@@ -153,9 +154,11 @@ export const experience = [
     dates: "Jun – Aug 2026",
     color: "#312e81",
     background: ["#0f0f2e", "#3730a3", "#a5b4fc"],
+    results: [["25%", "lower testing costs"], ["35%", "better stability"]],
+    stack: ["Python", "LLMs", "Angular", "Git", "CI/CD"],
     points: [
       "Engineered an LLM-powered pipeline that turns code changes into relevant Gherkin (BDD) test cases.",
-      "Automated cross-repository impact analysis in Python with Git diffs and BFS dependency tracing, cutting testing costs by 25% and improving stability by 35%.",
+      "Automated cross-repository impact analysis in Python with Git diffs and BFS dependency tracing, so the LLM only receives verified context.",
       "Developed bulk cancellation for an internal trading platform, replacing one-by-one cancellation.",
       "Decommissioned a legacy feature switch, shrinking the attack surface and removing redundant runtime checks.",
     ],
@@ -169,13 +172,6 @@ export const experience = [
     color: "#047857",
     background: ["#022c22", "#047857", "#34d399"],
     points: ["Mentored 90+ students in the Interview Prep Circle."],
-  },
-  {
-    role: ["Campus Ambassador"],
-    org: "GirlScript Summer of Code",
-    mark: "GSSoC",
-    dates: "Jun – Aug 2025",
-    background: ["#431407", "#c2410c", "#fdba74"],
   },
   {
     role: ["Outreach Core"],

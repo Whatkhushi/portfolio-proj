@@ -5,7 +5,7 @@ import { about, achievements, experience, profile, projects, school, skills } fr
 
 const bullets = (items) => items.map((item) => `- ${item}`).join("\n");
 
-const roles = (items) => items.map((e) => [`${e.role.join(" ")}, ${e.org} (${e.dates})`, ...(e.points ?? []).map((point) => `- ${point}`)].join("\n")).join("\n");
+const roles = (items) => items.map((e) => [`${e.role.join(" ")}, ${e.org} (${e.dates})`, ...(e.results ?? []).map(([value, label]) => `- ${value} ${label}`), ...(e.points ?? []).map((point) => `- ${point}`)].join("\n")).join("\n");
 
 const answers = [
   { name: "about", words: ["about", "who", "yourself", "khushi", "intro"], text: () => `${profile.name}, ${profile.role}.\n${profile.summary}\n${about.locationNote} at ${about.degree.school}, ${about.location}.` },
@@ -13,7 +13,7 @@ const answers = [
   { name: "projects", words: ["project", "built", "build", "portfolio"], text: () => `${bullets(projects.map((p) => `${p.name}: ${p.tagline}`))}\nType a project name to read more.` },
   { name: "skills", words: ["skill", "tech", "stack", "language", "tool", "framework"], text: () => bullets(skills.map(([group, items]) => `${group}: ${items.join(", ")}`)) },
   { name: "achievements", words: ["achievement", "award", "hackathon", "win", "won", "scholar", "myntra", "amazon", "natwest", "morgan"], text: () => bullets(achievements.flatMap((g) => g.items).map((a) => `${a.result} (${a.from}): ${a.name}`)) },
-  { name: "leadership", words: ["leader", "mentor", "volunteer", "gdg", "enactus", "outreach", "community", "ambassador", "girlscript"], text: () => roles(experience.filter((e) => !/intern/i.test(e.role.join(" ")))) },
+  { name: "leadership", words: ["leader", "mentor", "volunteer", "gdg", "enactus", "outreach", "community"], text: () => roles(experience.filter((e) => !/intern/i.test(e.role.join(" ")))) },
   { name: "education", words: ["education", "college", "university", "cgpa", "gpa", "degree", "school", "study", "grad"], text: () => `${about.degree.title}\n${about.degree.school} (${about.degree.from} – ${about.degree.to}), CGPA ${about.cgpa}\n${school}` },
   { name: "contact", words: ["contact", "email", "mail", "reach", "hire", "linkedin", "github", "touch", "connect"], text: () => `Email: ${profile.email}\nLinkedIn: ${profile.linkedin}\nGitHub: ${profile.github}` },
 ];

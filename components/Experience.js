@@ -22,6 +22,33 @@ function Waves({ colors, id }) {
   );
 }
 
+function Featured({ item }) {
+  const { role, org, orgNote, dates, background, results, points, stack } = item;
+  return (
+    <article className="relative mx-auto mt-8 w-[min(92vw,1000px)] overflow-hidden rounded-3xl text-white shadow-[0_30px_60px_-20px_rgb(49_46_129/0.65)] ring-2 ring-primary/50 ring-offset-4 ring-offset-paper">
+      <Waves colors={background} id="featured" />
+      <div className="absolute inset-0 bg-[#0f0f2e]/60" />
+      <div className="relative grid gap-8 p-6 sm:p-10 md:grid-cols-[1fr_1.35fr] md:gap-12">
+        <div className="flex flex-col">
+          <p className="flex items-center gap-2 text-sm font-semibold text-indigo-200"><Briefcase className="h-4 w-4" aria-hidden="true" />{dates}</p>
+          <h3 className="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">{org}</h3>
+          <p className="mt-2 text-xl leading-snug font-bold">{role.join(" ")}</p>
+          <p className="mt-1 text-sm text-white/80">{orgNote}</p>
+          <dl className="mt-7 grid grid-cols-2 gap-3 md:mt-auto">
+            {results.map(([value, label]) => (
+              <div key={label} className="flex flex-col-reverse justify-end rounded-2xl bg-white/10 p-4 ring-1 ring-white/20"><dt className="text-sm text-white/85">{label}</dt><dd className="font-display text-4xl font-extrabold">{value}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <ul className="list-disc space-y-3 pl-5 leading-relaxed text-white/95 marker:text-indigo-300">{points.map((point) => <li key={point}>{point}</li>)}</ul>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">{stack.map((name) => <li key={name} className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold ring-1 ring-white/20">{name}</li>)}</ul>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function Card({ item, index, active, onSelect }) {
   const [flipped, setFlipped] = useState(false);
   const { role, org, orgNote, mark, dates, color, background, points } = item;
@@ -73,6 +100,8 @@ function Card({ item, index, active, onSelect }) {
   );
 }
 
+const [featured, ...others] = experience;
+
 export default function Experience() {
   const track = useRef(null);
   const [active, setActive] = useState(0);
@@ -94,28 +123,30 @@ export default function Experience() {
   return (
     <section id="experience" className="mb-24 scroll-mt-10 overflow-hidden">
       <Title className="mb-3">Experience</Title>
-      <p className="px-4 text-center text-sm font-medium text-soft">Swipe or use the arrows to see more</p>
+      <Featured item={featured} />
+      <h3 className="mt-16 px-4 text-center font-display text-2xl font-bold">More Experience</h3>
+      <p className="mt-1 px-4 text-center text-sm font-medium text-soft">Swipe or use the arrows to see more</p>
       <div className="mx-auto mt-2 max-w-[1400px] mask-[linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
         <ul
           ref={track}
           onScroll={onScroll}
           tabIndex={0}
-          aria-label="Experience, scrolls sideways"
+          aria-label="More experience, scrolls sideways"
           className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc(50%-min(44vw,237.5px))] pt-6 pb-14 motion-safe:scroll-smooth md:gap-8"
         >
-          {experience.map((item, index) => <Card key={item.role.join() + item.org} item={item} index={index} active={index === active} onSelect={() => goTo(index)} />)}
+          {others.map((item, index) => <Card key={item.role.join() + item.org} item={item} index={index} active={index === active} onSelect={() => goTo(index)} />)}
         </ul>
       </div>
       <div className="-mt-4 flex items-center justify-center gap-2 sm:gap-4">
         <button type="button" className={arrow} aria-label="Previous experience" disabled={active === 0} onClick={() => goTo(active - 1)}><ChevronLeft className="h-5 w-5" /></button>
         <div className="flex">
-          {experience.map((item, index) => (
+          {others.map((item, index) => (
             <button key={item.role.join() + item.org} type="button" className="p-2" aria-label={`Show ${item.role.join(" ")}, ${item.org}`} aria-current={index === active} onClick={() => goTo(index)}>
               <span className={`block h-2 rounded-full transition-all ${index === active ? "w-6 bg-primary" : "w-2 bg-soft/50"}`} />
             </button>
           ))}
         </div>
-        <button type="button" className={arrow} aria-label="Next experience" disabled={active === experience.length - 1} onClick={() => goTo(active + 1)}><ChevronRight className="h-5 w-5" /></button>
+        <button type="button" className={arrow} aria-label="Next experience" disabled={active === others.length - 1} onClick={() => goTo(active + 1)}><ChevronRight className="h-5 w-5" /></button>
       </div>
     </section>
   );
