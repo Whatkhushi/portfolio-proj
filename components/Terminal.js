@@ -5,15 +5,15 @@ import { about, achievements, experience, profile, projects, school, skills } fr
 
 const bullets = (items) => items.map((item) => `- ${item}`).join("\n");
 
-const roles = (items) => items.map((e) => [`${e.role}, ${e.org} (${e.dates})`, ...(e.points ?? []).map((point) => `- ${point}`)].join("\n")).join("\n");
+const roles = (items) => items.map((e) => [`${e.role.join(" ")}, ${e.org} (${e.dates})`, ...(e.points ?? []).map((point) => `- ${point}`)].join("\n")).join("\n");
 
 const answers = [
   { name: "about", words: ["about", "who", "yourself", "khushi", "intro"], text: () => `${profile.name}, ${profile.role}.\n${profile.summary}\n${about.locationNote} at ${about.degree.school}, ${about.location}.` },
-  { name: "experience", words: ["experience", "intern", "work", "bny", "job", "bank", "acm", "research", "vrikshit"], text: () => roles(experience[0].items) },
+  { name: "experience", words: ["experience", "intern", "work", "bny", "job", "bank", "acm", "research", "vrikshit"], text: () => roles(experience.filter((e) => /intern/i.test(e.role.join(" ")))) },
   { name: "projects", words: ["project", "built", "build", "portfolio"], text: () => `${bullets(projects.map((p) => `${p.name}: ${p.tagline}`))}\nType a project name to read more.` },
   { name: "skills", words: ["skill", "tech", "stack", "language", "tool", "framework"], text: () => bullets(skills.map(([group, items]) => `${group}: ${items.join(", ")}`)) },
   { name: "achievements", words: ["achievement", "award", "hackathon", "win", "won", "scholar", "myntra", "amazon", "natwest", "morgan"], text: () => bullets(achievements.flatMap((g) => g.items).map((a) => `${a.result} (${a.from}): ${a.name}`)) },
-  { name: "leadership", words: ["leader", "mentor", "volunteer", "gdg", "enactus", "outreach", "community", "ambassador", "girlscript"], text: () => roles(experience[1].items) },
+  { name: "leadership", words: ["leader", "mentor", "volunteer", "gdg", "enactus", "outreach", "community", "ambassador", "girlscript"], text: () => roles(experience.filter((e) => !/intern/i.test(e.role.join(" ")))) },
   { name: "education", words: ["education", "college", "university", "cgpa", "gpa", "degree", "school", "study", "grad"], text: () => `${about.degree.title}\n${about.degree.school} (${about.degree.from} – ${about.degree.to}), CGPA ${about.cgpa}\n${school}` },
   { name: "contact", words: ["contact", "email", "mail", "reach", "hire", "linkedin", "github", "touch", "connect"], text: () => `Email: ${profile.email}\nLinkedIn: ${profile.linkedin}\nGitHub: ${profile.github}` },
 ];
@@ -27,7 +27,7 @@ function reply(input) {
   if (words.includes("help")) return `Try: ${commands}, clear`;
   const squash = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
   const project = projects.find((p) => [p.name, p.alias].some((name) => name && squash(query).includes(squash(name))) || (words.includes(squash(p.name.split(" ")[1] ?? p.name))));
-  if (project) return `${project.name}: ${project.text}\n${bullets(project.highlights)}\nStack: ${project.stack.join(", ")}\n${project.repo}`;
+  if (project) return `${project.name}: ${project.text}\nStack: ${project.stack.join(", ")}\n${project.repo}`;
   // The most specific topic wins; "about" is the fallback because its words are the most generic.
   const matches = answers.filter((a) => words.some((word) => a.words.some((key) => word === key || (key.length > 3 && word.startsWith(key)))));
   const match = matches.find((a) => a.name !== "about") ?? matches[0];
@@ -52,13 +52,16 @@ export default function Terminal() {
     setValue("");
   };
 
-  const bot = <><span className="text-[#7fd1b9]">assistant@portfolio:</span>~$ </>;
-  const visitor = <><span className="text-[#7fd1b9]">visitor@portfolio:</span>~$ </>;
+  const bot = <><span className="text-green-400">assistant@portfolio:</span>~$ </>;
+  const visitor = <><span className="text-green-400">visitor@portfolio:</span>~$ </>;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-[#0b211d] font-mono text-[13px] leading-5 text-white/90 shadow-2xl">
-      <div className="flex items-center justify-between bg-[#0c2f29] px-4 py-2">
-        <span className="text-xs text-white/75">khushi@portfolio</span>
+    <div className="overflow-hidden rounded-xl border border-white/5 bg-[#1e1e1e] font-mono text-[13px] leading-5 text-white/90 shadow-2xl">
+      <div className="flex items-center justify-between bg-[#323232] px-4 py-2">
+        <span className="flex gap-2" aria-hidden="true">
+          <span className="h-3 w-3 rounded-full bg-[#ff5f56]" /><span className="h-3 w-3 rounded-full bg-[#ffbd2e]" /><span className="h-3 w-3 rounded-full bg-[#27c93f]" />
+        </span>
+        <span className="text-xs text-white/60">khushi — portfolio</span>
         <button type="button" className="text-[11px] tracking-[0.2em] text-white/70 uppercase hover:text-white" onClick={() => setLines([])}>Clear</button>
       </div>
       <div ref={screen} className="h-[45vh] min-h-72 space-y-3 overflow-y-auto p-6" onClick={() => { if (!String(window.getSelection())) input.current.focus({ preventScroll: true }); }}>

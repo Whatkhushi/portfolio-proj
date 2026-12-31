@@ -3,7 +3,7 @@
 import { Send } from "lucide-react";
 import { profile } from "@/content/site";
 
-const field = "w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/60 focus:ring-2 focus:ring-[#7fd1b9] focus:outline-none";
+const field = "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/60 focus:ring-2 focus:ring-violet-400 focus:outline-none";
 
 export default function ContactForm() {
   // There is no server: this opens the visitor's email app with the message filled in.
@@ -20,7 +20,7 @@ export default function ContactForm() {
       <textarea className={`${field} resize-none`} name="message" aria-label="Your message" placeholder="Your Message" rows={4} maxLength={1500} required />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-white/70">Opens in your email app.</p>
-        <button className="flex w-full items-center justify-center gap-3 rounded-lg bg-white px-8 py-3 font-semibold text-[#0c2f29] transition-colors hover:bg-[#dcebe5] sm:w-auto"><Send className="h-5 w-5" />Send Message</button>
+        <button className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-8 py-3 text-lg font-bold text-black transition-transform hover:scale-105 sm:w-auto"><Send className="h-5 w-5" />Send Message</button>
       </div>
     </form>
   );

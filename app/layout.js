@@ -19,7 +19,7 @@ export const metadata = {
 };
 
 // Runs before the page paints, so the saved theme never flashes.
-const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"`;
+const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"?"dark":"light"`;
 
 export default function RootLayout({ children }) {
   return (
