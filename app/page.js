@@ -1,5 +1,4 @@
 import { BrainCircuit, Briefcase, Code, GraduationCap, Lightbulb, Mail, Server, Sparkles, Users } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
 import Dock from "@/components/Dock";
 import Experience from "@/components/Experience";
 import Header from "@/components/Header";
@@ -143,16 +142,6 @@ export default function Home() {
                 <span className="mt-3 text-xs font-semibold tracking-wider text-white/85 uppercase">Connect</span>
               </a>
             ))}
-          </div>
-          <div className="relative mt-8 overflow-hidden rounded-3xl border border-white/10 bg-[#1c1b3a] p-8 shadow-2xl md:p-12">
-            <div className="pointer-events-none absolute top-0 right-0 h-64 w-64 rounded-full bg-violet-500/10 blur-3xl" aria-hidden="true" />
-            <div className="relative flex flex-col items-center gap-12 lg:flex-row">
-              <div className="flex-1 text-center lg:text-left">
-                <h3 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Have an idea?</h3>
-                <p className="mx-auto mt-3 max-w-md text-lg text-white/75 lg:mx-0">Let&apos;s build something together. Fill out the form and I&apos;ll get back to you as soon as possible.</p>
-              </div>
-              <ContactForm />
-            </div>
           </div>
         </section>
       </main>
