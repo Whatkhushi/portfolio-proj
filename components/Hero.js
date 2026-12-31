@@ -44,8 +44,8 @@ export default function Hero() {
         </p>
         <p className="mt-3 font-sans text-lg font-medium tracking-normal text-ink sm:text-xl">{profile.role}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 font-sans text-base font-semibold">
-          <a href="#projects" className="rounded-lg bg-primary px-6 py-3 text-white transition-colors hover:bg-deep">View projects</a>
-          <a href="#connect" className="rounded-lg border border-primary/40 px-6 py-3 text-primary transition-colors hover:border-primary hover:bg-white">Get in touch</a>
+          <a href="#projects" className="rounded-lg bg-fill px-6 py-3 text-white transition-colors hover:bg-fill-hover">View projects</a>
+          <a href="#connect" className="rounded-lg border border-primary/40 px-6 py-3 text-primary transition-colors hover:border-primary hover:bg-card">Get in touch</a>
         </div>
       </div>
     </section>

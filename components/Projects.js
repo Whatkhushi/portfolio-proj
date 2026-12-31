@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { CirclePlus, CircleMinus, Play, RotateCw, X } from "lucide-react";
+import { ArrowUpRight, Play, Trophy, X } from "lucide-react";
 import { projects } from "@/content/site";
 import { GitHubIcon } from "./Icons";
 
-const button = "inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-85";
+const button = "inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors";
+const solid = `${button} bg-fill text-white hover:bg-fill-hover`;
+const outline = `${button} border border-primary/40 text-primary hover:border-primary hover:bg-primary/10`;
 
 function LoopingVideo({ src, poster }) {
   const video = useRef(null);
@@ -20,64 +22,59 @@ function LoopingVideo({ src, poster }) {
     observer.observe(video.current);
     return () => observer.disconnect();
   }, []);
-  return <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" className="aspect-video w-full object-cover" aria-hidden="true" tabIndex={-1} />;
+  return <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" className="aspect-video w-full rounded-lg object-cover ring-1 ring-black/10" aria-hidden="true" tabIndex={-1} />;
 }
 
-function Cover({ project }) {
-  const { name, tagline, cover, dark, video, image, stats, color } = project;
+function Stack({ items }) {
+  return <ul className="flex flex-wrap gap-2" aria-label="Built with">{items.map((item) => <li key={item} className="rounded-md bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">{item}</li>)}</ul>;
+}
+
+function Highlights({ items }) {
+  return <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-soft marker:text-copper">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
+}
+
+function Featured({ project, onOpen }) {
+  const { name, tagline, text, award, highlights, stack, video, image, repo } = project;
   return (
-    <div className="absolute inset-x-0 top-0 h-[272px] overflow-hidden px-6 pt-6 text-center" style={{ background: cover }} aria-hidden="true">
-      <p className="font-display text-2xl leading-tight font-extrabold tracking-tight" style={{ color: dark ? "#fff" : color }}>{name}</p>
-      <p className={`mt-1 text-xs font-medium ${dark ? "text-white/80" : "text-soft"}`}>{tagline}</p>
-      {stats ? (
-        <div className="mt-8 grid grid-cols-3 gap-2.5">
-          {stats.map(([value, label]) => (
-            <div key={label} className="rounded-xl bg-white/12 px-1 py-5 text-white ring-1 ring-white/20">
-              <p className="text-2xl font-bold tracking-tight">{value}</p><p className="mt-1 text-[11px] text-white/80">{label}</p>
-            </div>
-          ))}
+    <article className="grid overflow-hidden rounded-xl border border-line bg-card lg:grid-cols-[1.15fr_1fr]">
+      <div className="flex items-center bg-sand p-4 sm:p-8"><LoopingVideo src={video} poster={image} /></div>
+      <div className="flex flex-col gap-5 p-6 sm:p-8">
+        <div>
+          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-copper"><Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />{award}</p>
+          <h3 className="font-display text-3xl font-bold">{name}</h3>
+          <p className="text-soft">{tagline}</p>
         </div>
-      ) : (
-        <div className="mt-4 overflow-hidden rounded-xl bg-white shadow-xl ring-1 ring-black/10">
-          {video ? <LoopingVideo src={video} poster={image} /> : <Image src={image} alt="" width={1440} height={900} sizes="420px" />}
+        <p className="font-medium">{text}</p>
+        <Highlights items={highlights} />
+        <Stack items={stack} />
+        <div className="mt-auto flex flex-wrap gap-3 pt-1">
+          <button type="button" className={solid} onClick={() => onOpen(project)}><Play className="h-4 w-4" />Watch demo and read more</button>
+          <a className={outline} href={repo}><GitHubIcon className="h-4 w-4" />GitHub</a>
         </div>
-      )}
-    </div>
+      </div>
+    </article>
   );
 }
 
-function Card({ project, onOpen }) {
-  const [flipped, setFlipped] = useState(false);
-  const { name, text, stack, color, repo, details } = project;
+function Card({ project }) {
+  const { name, tagline, text, highlights, stack, image, stats, repo } = project;
   return (
-    <article className="group h-[380px] perspective-[1200px]">
-      <div className={`flip ${flipped ? "is-flipped" : ""}`}>
-        <div className="face rounded-xl border border-line bg-white shadow-[0_6px_24px_-10px_rgb(12_47_41/0.3)]" inert={flipped}>
-          <Cover project={project} />
-          <div className="absolute inset-x-0 top-[272px] bottom-0 border-t border-line bg-white p-4">
-            <h3 className="mb-2 leading-tight font-bold tracking-tight">{name}</h3>
-            <ul className="flex flex-wrap gap-1.5">
-              {stack.map((item) => <li key={item} className="rounded-md bg-primary/8 px-2 py-0.5 text-[11px] font-medium text-primary">{item}</li>)}
-            </ul>
-          </div>
-          <button type="button" className="absolute inset-0 rounded-xl outline-offset-[-4px]" aria-label={`Show details for ${name}`} onClick={() => setFlipped(true)} />
-          <span className="pointer-events-none absolute top-3 right-3 flex items-center gap-1 rounded-full bg-deep/85 px-2 py-1 text-[11px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100"><RotateCw className="h-3 w-3" />Details</span>
-        </div>
-        <div className="face face-back flex flex-col rounded-xl border bg-white shadow-[0_4px_24px_rgb(0_0_0/0.1)]" style={{ borderColor: `${color}33` }} inert={!flipped}>
-          <div className="h-1.5 shrink-0" style={{ background: color }} />
-          <div className="flex flex-1 flex-col p-5" style={{ background: `${color}0d` }}>
-            <h3 className="pr-10 text-xl leading-snug font-extrabold tracking-tight" style={{ color }}>{name}</h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed font-medium text-soft">{text}</p>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {stack.map((item) => <li key={item} className="rounded-md border px-2 py-0.5 text-[11px] font-medium" style={{ color, borderColor: `${color}33`, background: "#fff" }}>{item}</li>)}
-            </ul>
-            <div className="mt-4 flex gap-2.5">
-              {details && <button type="button" className={`${button} text-white`} style={{ background: color, borderColor: color }} onClick={() => onOpen(project)}><Play className="h-4 w-4" />Demo and details</button>}
-              <a className={`${button} bg-white`} style={{ color, borderColor: `${color}40` }} href={repo}><GitHubIcon className="h-4 w-4" />GitHub</a>
-            </div>
-          </div>
-          <button type="button" className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full" style={{ color, background: `${color}18` }} aria-label={`Close details for ${name}`} onClick={() => setFlipped(false)}><X className="h-4 w-4" /></button>
-        </div>
+    <article className="flex flex-col overflow-hidden rounded-xl border border-line bg-card">
+      {stats ? (
+        <dl className="grid h-56 grid-cols-3 content-center bg-[#0c2f29] px-4 text-center text-white">
+          {stats.map(([value, label]) => (
+            <div key={label} className="flex flex-col-reverse border-white/20 px-2 not-first:border-l"><dt className="mt-1 text-sm text-white/80">{label}</dt><dd className="font-display text-3xl font-bold sm:text-4xl">{value}</dd></div>
+          ))}
+        </dl>
+      ) : (
+        <Image src={image} alt={`${name} home page`} width={1440} height={900} sizes="(max-width: 768px) 100vw, 600px" className="h-56 w-full border-b border-line object-cover object-top" />
+      )}
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        <div><h3 className="font-display text-2xl font-bold">{name}</h3><p className="text-sm text-soft">{tagline}</p></div>
+        <p className="font-medium">{text}</p>
+        <Highlights items={highlights} />
+        <Stack items={stack} />
+        <a className="mt-auto inline-flex w-fit items-center gap-1.5 pt-2 text-sm font-semibold text-primary underline-offset-4 hover:underline" href={repo} aria-label={`View ${name} on GitHub`}><GitHubIcon className="h-4 w-4" />View on GitHub<ArrowUpRight className="h-4 w-4" /></a>
       </div>
     </article>
   );
@@ -90,13 +87,13 @@ function Details({ project, onClose }) {
     document.documentElement.style.overflow = "hidden";
     return () => { document.documentElement.style.overflow = ""; };
   }, []);
-  const { name, tagline, video, image, details, color, repo } = project;
+  const { name, tagline, video, image, details, repo } = project;
   return (
-    <dialog ref={dialog} aria-labelledby="details-title" onClose={onClose} onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }} className="max-h-[90dvh] w-[min(920px,94vw)] overflow-y-auto overscroll-contain rounded-3xl bg-white text-ink shadow-2xl">
+    <dialog ref={dialog} aria-labelledby="details-title" onClose={onClose} onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }} className="max-h-[90dvh] w-[min(920px,94vw)] overflow-y-auto overscroll-contain rounded-3xl bg-card text-ink shadow-2xl">
       <div className="p-5 sm:p-10">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h3 id="details-title" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color }}>{name}</h3>
+            <h3 id="details-title" className="font-display text-3xl font-bold text-primary sm:text-4xl">{name}</h3>
             <p className="mt-1 text-soft">{tagline}</p>
           </div>
           <button type="button" autoFocus aria-label="Close" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 hover:bg-primary/20" onClick={() => dialog.current.close()}><X className="h-5 w-5" /></button>
@@ -106,30 +103,24 @@ function Details({ project, onClose }) {
         <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {details.sections.map(({ title, items }) => (
             <section key={title}>
-              <h4 className="mb-2 font-bold" style={{ color }}>{title}</h4>
+              <h4 className="mb-2 font-bold text-primary">{title}</h4>
               <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-soft">{items.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
           ))}
         </div>
-        <a className={`${button} mt-8`} style={{ color, borderColor: `${color}40` }} href={repo}><GitHubIcon className="h-4 w-4" />View on GitHub</a>
+        <a className={`${outline} mt-8`} href={repo}><GitHubIcon className="h-4 w-4" />View on GitHub</a>
       </div>
     </dialog>
   );
 }
 
 export default function Projects() {
-  const [all, setAll] = useState(false);
   const [open, setOpen] = useState(null);
+  const [featured, ...rest] = projects;
   return (
     <>
-      <div className="mx-auto grid max-w-7xl gap-7 md:grid-cols-2 lg:grid-cols-3">
-        {(all ? projects : projects.slice(0, 3)).map((project) => <Card key={project.name} project={project} onOpen={setOpen} />)}
-      </div>
-      <div className="mt-14 text-center">
-        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-white px-8 py-3 text-sm font-semibold text-primary transition-colors hover:border-primary">
-          {all ? <CircleMinus className="h-4.5 w-4.5" /> : <CirclePlus className="h-4.5 w-4.5" />}{all ? "Show Fewer Projects" : "Load More Projects"}
-        </button>
-      </div>
+      <Featured project={featured} onOpen={setOpen} />
+      <div className="mt-6 grid gap-6 md:grid-cols-2">{rest.map((project) => <Card key={project.name} project={project} />)}</div>
       {open && <Details project={open} onClose={() => setOpen(null)} />}
     </>
   );

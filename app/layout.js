@@ -18,12 +18,16 @@ export const metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport = { themeColor: "#f8f8f4" };
+// Runs before the page paints, so the saved theme never flashes.
+const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${hanken.variable} ${mono.variable} ${indic.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${hanken.variable} ${mono.variable} ${indic.variable}`}>
+      <body className="font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {children}
+      </body>
     </html>
   );
 }

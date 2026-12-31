@@ -1,24 +1,44 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --paper: #f8f8f4; --band: #eef1ea; --card: #ffffff; --ink: #14211e; --soft: #55625e; --line: #dfe3dc;
+  --primary: #0f5c4d; --fill: #0f5c4d; --fill-hover: #0c2f29; --deep: #0c2f29;
+  --copper: #a94f25; --copper-fill: #a94f25; --sand: #f3e4da; --sand-ink: #5c2914;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1614; --band: #111e1b; --card: #162522; --ink: #eaf1ee; --soft: #a5b5b0; --line: #2a3d38;
+  --primary: #7fd1b9; --fill: #17705f; --fill-hover: #1d8572; --deep: #1a3631;
+  --copper: #eb9d72; --copper-fill: #96441f; --sand: #3a261b; --sand-ink: #f3d9c8;
+}
+
 @theme inline {
   --font-sans: var(--font-inter), var(--font-indic), system-ui, sans-serif;
   --font-display: var(--font-hanken), var(--font-indic), "Noto Sans Bengali", "Noto Sans Gurmukhi", "Noto Naskh Arabic", "Nirmala UI", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --color-paper: #f8f8f4;
-  --color-ink: #14211e;
-  --color-primary: #0f5c4d;
-  --color-deep: #0c2f29;
-  --color-copper: #a94f25;
-  --color-line: #dfe3dc;
-  --color-soft: #55625e;
+  --color-paper: var(--paper);
+  --color-band: var(--band);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-deep: var(--deep);
+  --color-copper: var(--copper);
+  --color-copper-fill: var(--copper-fill);
+  --color-sand: var(--sand);
+  --color-sand-ink: var(--sand-ink);
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
-  ::selection { background: #bfe0d6; color: #0c2f29; }
+  ::selection { background: #7fd1b9; color: #0c2f29; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid #a94f25; outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
   dialog { margin: auto; }
   dialog::backdrop { background: rgb(10 10 20 / 0.7); }
 }
@@ -37,12 +57,6 @@
   .title:hover i { transform: scaleX(1); }
 }
 
-/* Flip cards */
-.flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
-.flip.is-flipped { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.face-back { transform: rotateY(180deg); }
-
 .tile { position: relative; overflow: hidden; border-radius: 0.75rem; transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; }
 @media (hover: hover) {
   .tile:hover { transform: translateY(-4px); z-index: 2; box-shadow: 0 18px 36px -12px rgb(12 47 41 / 0.25); }
@@ -52,3 +66,6 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
+
+.theme-sun, [data-theme="dark"] .theme-moon { display: none; }
+[data-theme="dark"] .theme-sun { display: block; }
