@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Briefcase, ChevronDown, RotateCw } from "lucide-react";
+import { Briefcase, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { experience } from "@/content/site";
 import Title from "./Title";
 
@@ -22,17 +22,17 @@ function Waves({ colors, id }) {
   );
 }
 
-function Card({ item, index, active }) {
+function Card({ item, index, active, onSelect }) {
   const [flipped, setFlipped] = useState(false);
   const { role, org, orgNote, mark, dates, color, background, points } = item;
   useEffect(() => { if (!active) setFlipped(false); }, [active]);
   const face = "face rounded-3xl shadow-[0_20px_45px_-15px_rgb(0_0_0/0.4)]";
   return (
     <li
-      className={`relative h-[410px] w-[min(88vw,475px)] sm:h-[315px] shrink-0 perspective-[1600px] transition duration-500 ease-out ${active ? "" : "scale-[0.84] opacity-35 blur-[1px]"}`}
-      inert={!active}
+      className={`relative h-[410px] w-[min(88vw,475px)] sm:h-[315px] shrink-0 snap-center perspective-[1600px] transition duration-500 ease-out ${active ? "" : "scale-[0.88] cursor-pointer opacity-50"}`}
+      onClick={active ? undefined : onSelect}
     >
-      <div className={`flip ${flipped ? "is-flipped" : ""}`}>
+      <div className={`flip ${flipped ? "is-flipped" : ""}`} inert={!active}>
         <div className={`${face} text-white`} inert={flipped}>
           <Waves colors={background} id={`card-${index}`} />
           <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
@@ -74,57 +74,48 @@ function Card({ item, index, active }) {
 }
 
 export default function Experience() {
-  const section = useRef(null);
   const track = useRef(null);
   const [active, setActive] = useState(0);
-  const [offset, setOffset] = useState(null);
 
-  // The section is one screen tall per card; scroll position picks the centred card.
-  useEffect(() => {
-    const onScroll = () => {
-      const { top, height } = section.current.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, -top / (height - window.innerHeight)));
-      setActive(Math.min(experience.length - 1, Math.floor(progress * experience.length)));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
-  }, []);
-
-  useEffect(() => {
-    const centre = () => {
-      const card = track.current.children[active];
-      setOffset(track.current.parentElement.clientWidth / 2 - card.offsetLeft - card.offsetWidth / 2);
-    };
-    centre();
-    window.addEventListener("resize", centre);
-    return () => window.removeEventListener("resize", centre);
-  }, [active]);
-
-  const goTo = (index) => {
-    const top = section.current.getBoundingClientRect().top + window.scrollY;
-    const range = section.current.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + (range * (index + 0.5)) / experience.length });
+  // The card nearest the middle of the row is the active one.
+  const onScroll = () => {
+    const { children, scrollLeft, clientWidth } = track.current;
+    const middle = scrollLeft + clientWidth / 2;
+    const distances = [...children].map((card) => Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle));
+    setActive(distances.indexOf(Math.min(...distances)));
   };
 
+  const goTo = (index) => {
+    const card = track.current.children[index];
+    track.current.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - track.current.clientWidth / 2 });
+  };
+
+  const arrow = "flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-primary shadow-sm transition hover:bg-primary/10 disabled:opacity-35";
   return (
-    <section id="experience" ref={section} className="relative" style={{ height: `${experience.length * 45 + 100}vh` }}>
-      <div className="sticky top-0 flex h-svh flex-col items-center justify-center overflow-hidden pb-16">
-        <Title className="mb-3">Experience</Title>
-        <p className="flex flex-col items-center text-sm font-medium text-soft">Keep scrolling to explore more<ChevronDown className="h-4 w-4" /></p>
-        <div className="relative mt-4 h-[450px] sm:h-[355px] w-full max-w-[1400px] mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-          <ul ref={track} className="absolute top-0 left-0 flex h-full w-max items-center gap-6 transition-transform duration-500 ease-out md:gap-10 xl:gap-45" style={{ transform: `translateX(${offset ?? 0}px)`, visibility: offset === null ? "hidden" : "visible" }}>
-            {experience.map((item, index) => <Card key={item.role.join() + item.org} item={item} index={index} active={index === active} />)}
-          </ul>
-        </div>
+    <section id="experience" className="mb-24 scroll-mt-10 overflow-hidden">
+      <Title className="mb-3">Experience</Title>
+      <p className="px-4 text-center text-sm font-medium text-soft">Swipe or use the arrows to see more</p>
+      <div className="mx-auto mt-2 max-w-[1400px] mask-[linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+        <ul
+          ref={track}
+          onScroll={onScroll}
+          tabIndex={0}
+          aria-label="Experience, scrolls sideways"
+          className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc(50%-min(44vw,237.5px))] pt-6 pb-14 motion-safe:scroll-smooth md:gap-8"
+        >
+          {experience.map((item, index) => <Card key={item.role.join() + item.org} item={item} index={index} active={index === active} onSelect={() => goTo(index)} />)}
+        </ul>
+      </div>
+      <div className="-mt-4 flex items-center justify-center gap-2 sm:gap-4">
+        <button type="button" className={arrow} aria-label="Previous experience" disabled={active === 0} onClick={() => goTo(active - 1)}><ChevronLeft className="h-5 w-5" /></button>
         <div className="flex">
           {experience.map((item, index) => (
-            <button key={item.role.join() + item.org} type="button" className="p-2" aria-label={`Show ${item.role.join(" ")}`} aria-current={index === active} onClick={() => goTo(index)}>
+            <button key={item.role.join() + item.org} type="button" className="p-2" aria-label={`Show ${item.role.join(" ")}, ${item.org}`} aria-current={index === active} onClick={() => goTo(index)}>
               <span className={`block h-2 rounded-full transition-all ${index === active ? "w-6 bg-primary" : "w-2 bg-soft/50"}`} />
             </button>
           ))}
         </div>
+        <button type="button" className={arrow} aria-label="Next experience" disabled={active === experience.length - 1} onClick={() => goTo(active + 1)}><ChevronRight className="h-5 w-5" /></button>
       </div>
     </section>
   );

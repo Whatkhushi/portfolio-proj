@@ -53,17 +53,10 @@
   animation: shimmer 8s linear infinite;
 }
 .hero-script { animation: script-in 0.6s ease-out; }
-.wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out infinite; }
+.no-scrollbar { scrollbar-width: none; }
 
 @keyframes shimmer { to { background-position: -300% 0; } }
 @keyframes script-in { from { opacity: 0; filter: blur(10px); } }
-@keyframes wave {
-  0%, 70%, 100% { transform: rotate(0); }
-  15%, 40% { transform: rotate(14deg); }
-  30% { transform: rotate(-8deg); }
-  50% { transform: rotate(-4deg); }
-  60% { transform: rotate(10deg); }
-}
 
 /* Section titles: colour stripes wipe in on hover */
 .title { position: relative; display: inline-block; overflow: hidden; padding: 0 0.08em 0.12em; line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; }
