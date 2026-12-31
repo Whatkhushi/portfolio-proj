@@ -50,16 +50,13 @@ export default function Terminal() {
     setValue("");
   };
 
-  const bot = <><span className="text-green-400">assistant@portfolio:</span>~$ </>;
-  const visitor = <><span className="text-green-400">visitor@portfolio:</span>~$ </>;
+  const bot = <><span className="text-[#7fd1b9]">assistant@portfolio:</span>~$ </>;
+  const visitor = <><span className="text-[#7fd1b9]">visitor@portfolio:</span>~$ </>;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/5 bg-[#1e1e1e] font-mono text-[13px] leading-5 text-white/90 shadow-2xl">
-      <div className="flex items-center justify-between bg-[#323232] px-4 py-2">
-        <span className="flex gap-2" aria-hidden="true">
-          <span className="h-3 w-3 rounded-full bg-[#ff5f56]" /><span className="h-3 w-3 rounded-full bg-[#ffbd2e]" /><span className="h-3 w-3 rounded-full bg-[#27c93f]" />
-        </span>
-        <span className="text-xs text-white/60">terminal — bash</span>
+    <div className="overflow-hidden rounded-xl border border-white/5 bg-[#0b211d] font-mono text-[13px] leading-5 text-white/90 shadow-2xl">
+      <div className="flex items-center justify-between bg-deep px-4 py-2">
+        <span className="text-xs text-white/75">khushi@portfolio</span>
         <button type="button" className="text-[11px] tracking-[0.2em] text-white/70 uppercase hover:text-white" onClick={() => setLines([])}>Clear</button>
       </div>
       <div ref={screen} className="h-[45vh] min-h-72 space-y-3 overflow-y-auto p-6" onClick={() => { if (!String(window.getSelection())) input.current.focus({ preventScroll: true }); }}>

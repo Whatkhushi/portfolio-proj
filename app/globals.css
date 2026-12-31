@@ -4,65 +4,37 @@
   --font-sans: var(--font-inter), var(--font-indic), system-ui, sans-serif;
   --font-display: var(--font-hanken), var(--font-indic), "Noto Sans Bengali", "Noto Sans Gurmukhi", "Noto Naskh Arabic", "Nirmala UI", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --color-paper: #faf8ff;
-  --color-ink: #131b2e;
-  --color-primary: #630ed4;
-  --color-secondary: #a43073;
-  --color-tertiary: #735c00;
+  --color-paper: #f8f8f4;
+  --color-ink: #14211e;
+  --color-primary: #0f5c4d;
+  --color-deep: #0c2f29;
+  --color-copper: #a94f25;
+  --color-line: #dfe3dc;
+  --color-soft: #55625e;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
-  ::selection { background: #d2bbff; color: #25005a; }
+  ::selection { background: #bfe0d6; color: #0c2f29; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid #7c3aed; outline-offset: 3px; }
+  :focus-visible { outline: 3px solid #a94f25; outline-offset: 3px; }
   dialog { margin: auto; }
   dialog::backdrop { background: rgb(10 10 20 / 0.7); }
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(99 14 212 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(99 14 212 / 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
 /* Hero name */
-.hero-name { letter-spacing: 0.1em; margin-right: -0.1em; transition: letter-spacing 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-.hero-name span {
-  display: inline-block;
-  background: linear-gradient(90deg, #3b82f6, #dc2626, #ec4899, #a855f7, #06b6d4 72%, #3b82f6) 0 0 / 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 4s linear infinite;
-}
+.hero-name { letter-spacing: -0.03em; }
 .hero-script { animation: script-in 0.6s ease-out; }
-.wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out infinite; }
 
-@keyframes shimmer { to { background-position: -300% 0; } }
 @keyframes script-in { from { opacity: 0; filter: blur(10px); } }
-@keyframes wave {
-  0%, 70%, 100% { transform: rotate(0); }
-  15%, 40% { transform: rotate(14deg); }
-  30% { transform: rotate(-8deg); }
-  50% { transform: rotate(-4deg); }
-  60% { transform: rotate(10deg); }
-}
 
 /* Section titles: colour stripes wipe in on hover */
 .title { position: relative; display: inline-block; overflow: hidden; padding: 0 0.08em 0.12em; line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; }
-.title i { position: absolute; inset: 0; transform: scaleX(0); transform-origin: 0; transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1); }
-.title i:nth-of-type(1) { background: #fbc138; }
-.title i:nth-of-type(2) { background: #22d3ee; transition-delay: 0.06s; }
-.title i:nth-of-type(3) { background: #7c3aed; transition-delay: 0.12s; }
-.title span { position: relative; transition: color 0.3s 0.1s; }
+.title i { position: absolute; inset: auto 0 0; height: 0.07em; background: var(--color-copper); transform: scaleX(0); transform-origin: 0; transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1); }
 
 @media (hover: hover) {
-  .hero-name:hover { letter-spacing: 0.2em; }
   .title:hover i { transform: scaleX(1); }
-  .title:hover span { color: #fff; }
 }
 
 /* Flip cards */
@@ -71,9 +43,9 @@
 .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .face-back { transform: rotateY(180deg); }
 
-.tile { position: relative; overflow: hidden; border-radius: 1rem; box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; }
+.tile { position: relative; overflow: hidden; border-radius: 0.75rem; transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; }
 @media (hover: hover) {
-  .tile:hover { transform: translateY(-4px) scale(1.02); z-index: 2; box-shadow: 0 18px 36px -12px rgb(15 23 42 / 0.3); }
+  .tile:hover { transform: translateY(-4px); z-index: 2; box-shadow: 0 18px 36px -12px rgb(12 47 41 / 0.25); }
 }
 
 @media (prefers-reduced-motion: reduce) {

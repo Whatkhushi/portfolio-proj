@@ -26,7 +26,7 @@ function Card({ item, index, active }) {
   const [flipped, setFlipped] = useState(false);
   const { role, org, orgNote, mark, dates, color, background, points } = item;
   useEffect(() => { if (!active) setFlipped(false); }, [active]);
-  const face = "face rounded-3xl shadow-[0_20px_45px_-15px_rgb(0_0_0/0.4)]";
+  const face = "face rounded-2xl shadow-[0_20px_45px_-15px_rgb(0_0_0/0.4)]";
   return (
     <li
       className={`relative h-[410px] w-[min(88vw,475px)] sm:h-[315px] shrink-0 perspective-[1600px] transition duration-500 ease-out ${active ? "" : "scale-[0.84] opacity-35 blur-[1px]"}`}
@@ -38,19 +38,18 @@ function Card({ item, index, active }) {
           <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
           <div className="relative flex h-full flex-col p-5 sm:p-6">
             <div className="flex items-start justify-between">
-              <svg viewBox="0 0 52 38" className="h-9 w-12" aria-hidden="true"><rect width="52" height="38" rx="6" fill="#d9a441" /><path d="M0 13h16M0 25h16M36 13h16M36 25h16M16 6h20v26H16z" stroke="#7a5312" strokeWidth="1.5" fill="none" /></svg>
-              <span className="mt-1 flex items-center gap-1.5 text-xs text-white/85"><RotateCw className="h-3 w-3" />Tap for details</span>
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/40 text-xs font-bold ring-2 ring-white/40" aria-hidden="true">{mark}</span>
+              <span className="flex h-12 min-w-12 items-center justify-center rounded-lg border border-white/35 px-2 text-sm font-bold" aria-hidden="true">{mark}</span>
+              <span className="mt-1 flex items-center gap-1.5 text-xs text-white/85"><RotateCw className="h-3 w-3" />View details</span>
             </div>
-            <h3 className="flex flex-1 flex-col items-center justify-center text-center text-xl leading-tight font-extrabold tracking-wider uppercase drop-shadow-md sm:text-[1.7rem]">
+            <h3 className="flex flex-1 flex-col items-center justify-center text-center font-display text-2xl leading-tight font-bold sm:text-[2rem]">
               {role.map((line) => <span key={line}>{line} </span>)}
             </h3>
             <div className="flex items-end justify-between gap-3">
-              <p className="font-semibold"><span className="block text-[10px] font-normal tracking-widest text-white/75 uppercase">Organisation</span>{org}</p>
-              <p className="text-right font-mono text-xs whitespace-nowrap sm:text-sm"><span className="block font-sans text-[10px] tracking-widest text-white/75 uppercase">Tenure</span>{dates}</p>
+              <p className="font-semibold"><span className="block text-xs font-normal text-white/80">Organisation</span>{org}</p>
+              <p className="text-right font-mono text-xs whitespace-nowrap sm:text-sm"><span className="block font-sans text-xs text-white/80">Tenure</span>{dates}</p>
             </div>
           </div>
-          <button type="button" className="absolute inset-0 rounded-3xl outline-offset-[-5px]" aria-label={`Show details for ${role.join(" ")}, ${org}`} onClick={() => setFlipped(true)} />
+          <button type="button" className="absolute inset-0 rounded-2xl outline-offset-[-5px]" aria-label={`Show details for ${role.join(" ")}, ${org}`} onClick={() => setFlipped(true)} />
         </div>
         <div className={`${face} face-back flex flex-col bg-white`} inert={!flipped}>
           <div className="h-2 shrink-0" style={{ background: color }} />
@@ -58,14 +57,14 @@ function Card({ item, index, active }) {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h4 className="leading-tight font-extrabold" style={{ color }}>{role.join(" ")}</h4>
-                <p className="mt-0.5 text-xs text-slate-600"><b className="text-slate-900">{org}</b>, {orgNote}</p>
+                <p className="mt-0.5 text-xs text-soft"><b className="text-ink">{org}</b>, {orgNote}</p>
               </div>
               <span className="shrink-0 rounded-lg border px-2 py-1 text-[11px] font-bold whitespace-nowrap" style={{ color }}>{dates}</span>
             </div>
-            <ul className={`mt-3 min-h-0 flex-1 list-disc space-y-1.5 overflow-y-auto pl-4 font-medium text-slate-700 ${points.length > 1 ? "text-xs leading-normal" : "text-base leading-relaxed"}`} tabIndex={0} aria-label="Highlights">
+            <ul className={`mt-3 min-h-0 flex-1 list-disc space-y-1.5 overflow-y-auto pl-4 font-medium text-ink ${points.length > 1 ? "text-xs leading-normal" : "text-base leading-relaxed"}`} tabIndex={0} aria-label="Highlights">
               {points.map((point) => <li key={point}>{point}</li>)}
             </ul>
-            <button type="button" className="mx-auto mt-1 flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold" style={{ color }} onClick={() => setFlipped(false)}><RotateCw className="h-3 w-3" />Tap to flip back</button>
+            <button type="button" className="mx-auto mt-1 flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold" style={{ color }} onClick={() => setFlipped(false)}><RotateCw className="h-3 w-3" />Back</button>
           </div>
         </div>
       </div>
@@ -112,7 +111,7 @@ export default function Experience() {
     <section id="experience" ref={section} className="relative" style={{ height: `${experience.length * 70 + 60}vh` }}>
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center overflow-hidden pb-16">
         <Title className="mb-3">Experience</Title>
-        <p className="flex flex-col items-center text-sm font-medium text-slate-600">Keep scrolling to explore more<ChevronDown className="h-4 w-4" /></p>
+        <p className="flex flex-col items-center text-sm font-medium text-soft">Keep scrolling to explore more<ChevronDown className="h-4 w-4" /></p>
         <div className="relative mt-4 h-[450px] sm:h-[355px] w-full max-w-[1400px] mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
           <ul ref={track} className="absolute top-0 left-0 flex h-full w-max items-center gap-6 transition-transform duration-500 ease-out md:gap-10 xl:gap-45" style={{ transform: `translateX(${offset ?? 0}px)`, visibility: offset === null ? "hidden" : "visible" }}>
             {experience.map((item, index) => <Card key={item.role.join()} item={item} index={index} active={index === active} />)}
@@ -121,7 +120,7 @@ export default function Experience() {
         <div className="flex">
           {experience.map((item, index) => (
             <button key={item.role.join()} type="button" className="p-2" aria-label={`Show ${item.role.join(" ")}`} aria-current={index === active} onClick={() => goTo(index)}>
-              <span className={`block h-2 rounded-full transition-all ${index === active ? "w-6 bg-slate-900" : "w-2 bg-slate-400"}`} />
+              <span className={`block h-2 rounded-full transition-all ${index === active ? "w-6 bg-primary" : "w-2 bg-primary/40"}`} />
             </button>
           ))}
         </div>

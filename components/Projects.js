@@ -6,7 +6,7 @@ import { CirclePlus, CircleMinus, Play, RotateCw, X } from "lucide-react";
 import { projects } from "@/content/site";
 import { GitHubIcon } from "./Icons";
 
-const button = "inline-flex items-center gap-1.5 rounded-xl border-2 px-4 py-2 text-sm font-bold transition-transform hover:-translate-y-0.5";
+const button = "inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-85";
 
 function LoopingVideo({ src, poster }) {
   const video = useRef(null);
@@ -26,9 +26,9 @@ function LoopingVideo({ src, poster }) {
 function Cover({ project }) {
   const { name, tagline, cover, dark, video, image, stats, color } = project;
   return (
-    <div className="absolute inset-0 px-6 pt-6 text-center transition-transform duration-500 group-hover:scale-[1.03]" style={{ background: cover }} aria-hidden="true">
-      <p className="font-display text-[1.7rem] leading-tight font-extrabold tracking-tight" style={{ color: dark ? "#fff" : color }}>{name}</p>
-      <p className={`mt-1 text-xs font-medium ${dark ? "text-white/80" : "text-slate-700"}`}>{tagline}</p>
+    <div className="absolute inset-x-0 top-0 h-[272px] overflow-hidden px-6 pt-6 text-center" style={{ background: cover }} aria-hidden="true">
+      <p className="font-display text-2xl leading-tight font-extrabold tracking-tight" style={{ color: dark ? "#fff" : color }}>{name}</p>
+      <p className={`mt-1 text-xs font-medium ${dark ? "text-white/80" : "text-soft"}`}>{tagline}</p>
       {stats ? (
         <div className="mt-8 grid grid-cols-3 gap-2.5">
           {stats.map(([value, label]) => (
@@ -52,25 +52,24 @@ function Card({ project, onOpen }) {
   return (
     <article className="group h-[380px] perspective-[1200px]">
       <div className={`flip ${flipped ? "is-flipped" : ""}`}>
-        <div className="face rounded-[1.25rem] border border-white/55 bg-slate-900 shadow-[0_4px_24px_rgb(0_0_0/0.12)]" inert={flipped}>
+        <div className="face rounded-xl border border-line bg-white shadow-[0_6px_24px_-10px_rgb(12_47_41/0.3)]" inert={flipped}>
           <Cover project={project} />
-          <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/70 via-22% to-transparent to-40%" />
-          <div className="absolute inset-x-0 bottom-0 p-3.5">
-            <h3 className="mb-1.5 leading-tight font-bold tracking-tight text-white">{name}</h3>
+          <div className="absolute inset-x-0 top-[272px] bottom-0 border-t border-line bg-white p-4">
+            <h3 className="mb-2 leading-tight font-bold tracking-tight">{name}</h3>
             <ul className="flex flex-wrap gap-1.5">
-              {stack.map((item) => <li key={item} className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white/90 uppercase">{item}</li>)}
+              {stack.map((item) => <li key={item} className="rounded-md bg-primary/8 px-2 py-0.5 text-[11px] font-medium text-primary">{item}</li>)}
             </ul>
           </div>
-          <button type="button" className="absolute inset-0 rounded-[1.25rem] outline-offset-[-4px]" aria-label={`Show details for ${name}`} onClick={() => setFlipped(true)} />
-          <span className="pointer-events-none absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-[11px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100"><RotateCw className="h-3 w-3" />Details</span>
+          <button type="button" className="absolute inset-0 rounded-xl outline-offset-[-4px]" aria-label={`Show details for ${name}`} onClick={() => setFlipped(true)} />
+          <span className="pointer-events-none absolute top-3 right-3 flex items-center gap-1 rounded-full bg-deep/85 px-2 py-1 text-[11px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100"><RotateCw className="h-3 w-3" />Details</span>
         </div>
-        <div className="face face-back flex flex-col rounded-[1.25rem] border bg-white shadow-[0_4px_24px_rgb(0_0_0/0.1)]" style={{ borderColor: `${color}33` }} inert={!flipped}>
+        <div className="face face-back flex flex-col rounded-xl border bg-white shadow-[0_4px_24px_rgb(0_0_0/0.1)]" style={{ borderColor: `${color}33` }} inert={!flipped}>
           <div className="h-1.5 shrink-0" style={{ background: color }} />
           <div className="flex flex-1 flex-col p-5" style={{ background: `${color}0d` }}>
             <h3 className="pr-10 text-xl leading-snug font-extrabold tracking-tight" style={{ color }}>{name}</h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed font-medium text-slate-700">{text}</p>
+            <p className="mt-2 flex-1 text-sm leading-relaxed font-medium text-soft">{text}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
-              {stack.map((item) => <li key={item} className="rounded-md border px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase" style={{ color, borderColor: `${color}33`, background: "#fff" }}>{item}</li>)}
+              {stack.map((item) => <li key={item} className="rounded-md border px-2 py-0.5 text-[11px] font-medium" style={{ color, borderColor: `${color}33`, background: "#fff" }}>{item}</li>)}
             </ul>
             <div className="mt-4 flex gap-2.5">
               {details && <button type="button" className={`${button} text-white`} style={{ background: color, borderColor: color }} onClick={() => onOpen(project)}><Play className="h-4 w-4" />Demo and details</button>}
@@ -98,17 +97,17 @@ function Details({ project, onClose }) {
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h3 id="details-title" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color }}>{name}</h3>
-            <p className="mt-1 text-slate-600">{tagline}</p>
+            <p className="mt-1 text-soft">{tagline}</p>
           </div>
-          <button type="button" autoFocus aria-label="Close" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200" onClick={() => dialog.current.close()}><X className="h-5 w-5" /></button>
+          <button type="button" autoFocus aria-label="Close" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 hover:bg-primary/20" onClick={() => dialog.current.close()}><X className="h-5 w-5" /></button>
         </div>
-        <video src={video} poster={image} controls autoPlay muted playsInline className="aspect-video w-full rounded-2xl bg-slate-100 ring-1 ring-black/10" aria-label={`${name} product demo, no sound`} />
+        <video src={video} poster={image} controls autoPlay muted playsInline className="aspect-video w-full rounded-2xl bg-primary/10 ring-1 ring-black/10" aria-label={`${name} product demo, no sound`} />
         <p className="mt-6 text-lg leading-relaxed font-medium">{details.recognition}</p>
         <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {details.sections.map(({ title, items }) => (
             <section key={title}>
               <h4 className="mb-2 font-bold" style={{ color }}>{title}</h4>
-              <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-slate-700">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-soft">{items.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
           ))}
         </div>
@@ -127,7 +126,7 @@ export default function Projects() {
         {(all ? projects : projects.slice(0, 3)).map((project) => <Card key={project.name} project={project} onOpen={setOpen} />)}
       </div>
       <div className="mt-14 text-center">
-        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-8 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5">
+        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-white px-8 py-3 text-sm font-semibold text-primary transition-colors hover:border-primary">
           {all ? <CircleMinus className="h-4.5 w-4.5" /> : <CirclePlus className="h-4.5 w-4.5" />}{all ? "Show Fewer Projects" : "Load More Projects"}
         </button>
       </div>
