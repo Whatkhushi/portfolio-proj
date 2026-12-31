@@ -8,6 +8,8 @@ export const profile = {
   summary:
     "Building LLM tooling, machine learning models and full-stack products that solve real problems.",
   email: "777khushi.k@gmail.com",
+  // Web3Forms access key: public by design, it only delivers contact form messages to the inbox above.
+  formKey: "ed6e4792-de01-4f93-bbbc-574903957880",
   github: "https://github.com/Whatkhushi",
   githubHandle: "@Whatkhushi",
   linkedin: "https://www.linkedin.com/in/khushi-sharma-621013285/",
