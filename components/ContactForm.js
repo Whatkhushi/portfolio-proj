@@ -41,11 +41,11 @@ export default function ContactForm() {
       <textarea className={`${field} resize-none`} name="message" aria-label="Your message" placeholder="Your Message" rows={4} maxLength={1500} required />
       {/* Spam trap: people never see this box, bots tick it. */}
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
-        <p className="min-w-0 flex-1 basis-48 text-sm text-white/75" role="status">
+      <div className="mt-2 flex flex-wrap items-center gap-4">
+        <p className="text-sm text-white/75 empty:hidden" role="status">
           {status === "sent" ? <span className="flex items-center gap-2 font-semibold text-emerald-300"><CircleCheck className="h-5 w-5 shrink-0" aria-hidden="true" />Message sent. Thank you!</span>
             : status === "error" ? <span className="text-rose-200">That didn&apos;t send. Please try again, or email <a className="font-semibold underline" href={`mailto:${profile.email}`}>{profile.email}</a>.</span>
-            : "Sent securely through Web3Forms."}
+            : null}
         </p>
         <button disabled={status === "sending"} className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-8 py-3 text-lg font-bold text-black transition-transform hover:scale-105 disabled:opacity-60 sm:w-auto"><Send className="h-5 w-5" />{status === "sending" ? "Sending…" : "Send Message"}</button>
       </div>
