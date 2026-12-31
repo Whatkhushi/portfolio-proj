@@ -10,7 +10,7 @@ export const profile = {
   email: "777khushi.k@gmail.com",
   github: "https://github.com/Whatkhushi",
   githubHandle: "@Whatkhushi",
-  linkedin: "https://www.linkedin.com/in/khushi-621013285/",
+  linkedin: "https://www.linkedin.com/in/khushi-sharma-621013285/",
   tags: ["Full Stack", "AI / ML", "LLMs"],
 };
 
