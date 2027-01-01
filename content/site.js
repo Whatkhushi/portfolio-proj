@@ -265,7 +265,7 @@ export const experience = [
     dates: "Oct 2024 – May 2025",
     color: "#1d4ed8",
     background: ["#0b1437", "#1d4ed8", "#60a5fa"],
-    points: ["Organised Devcation 2025, with 2,000+ registrations and 5+ sponsors."],
+    points: ["Organised Devcation 2025, with 5+ sponsors."],
   },
   {
     role: ["Research Intern"],
@@ -346,7 +346,6 @@ export const contact = {
 
 export const impact = [
   ["90+", "students mentored for interviews"],
-  ["2,000+", "registrations at Devcation 2025"],
   ["5+", "sponsors for Devcation 2025"],
   ["25+", "artisans supported through Dharohar"],
 ];

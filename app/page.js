@@ -14,7 +14,7 @@ const chips = [
   [Lightbulb, "bg-primary/10 text-primary"],
 ];
 
-const stats = [[String(about.cgpa), "CGPA, B.Tech Computer Science"], [about.hackathons.count, "hackathons"], impact[0], impact[1]];
+const stats = [[String(about.cgpa), "CGPA, B.Tech Computer Science"], [about.hackathons.count, "hackathons"], impact[0]];
 
 export default function Home() {
   const [featured] = projects;
