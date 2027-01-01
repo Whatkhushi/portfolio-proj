@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Trophy } from "lucide-react";
 import { GitHubIcon } from "@/components/Icons";
+import LoopingVideo from "@/components/LoopingVideo";
 import Page from "@/components/Page";
 import { research } from "@/content/site";
 
@@ -31,11 +32,11 @@ export default function Research() {
 
         <section>
           <h2 className={heading}>See it run</h2>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-10">
             {demos.map(({ video, poster, title, text }) => (
-              <figure key={video}>
-                <video src={video} poster={poster} controls muted playsInline preload="none" className="aspect-[1280/828] w-full rounded-2xl bg-slate-950 shadow-lg ring-1 ring-black/10" aria-label={`${title}, no sound`} />
-                <figcaption className="mt-3"><b>{title}</b><span className="mt-0.5 block text-[15px] leading-relaxed text-soft">{text}</span></figcaption>
+              <figure key={video} className="grid items-center gap-x-8 gap-y-4 lg:grid-cols-[2.2fr_1fr]">
+                <LoopingVideo src={video} poster={poster} label={title} className="aspect-[1280/828] w-full rounded-2xl bg-slate-950 shadow-lg ring-1 ring-black/10" />
+                <figcaption><b className="text-xl">{title}</b><span className="mt-2 block leading-relaxed text-soft">{text}</span></figcaption>
               </figure>
             ))}
           </div>
@@ -68,22 +69,22 @@ export default function Research() {
           ))}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {screens.map(({ image, alt, text }) => (
-            <figure key={image}>
-              <a href={image} aria-label={`Open full size: ${text}`}><Image src={image} alt={alt} width={1600} height={1034} sizes="(max-width: 768px) 92vw, 540px" className="rounded-2xl shadow-lg ring-1 ring-black/10" /></a>
-              <figcaption className="mt-3 text-[15px] text-soft">{text}</figcaption>
+        <div className="space-y-10">
+          {screens.map(({ image, alt, title, text }) => (
+            <figure key={image} className="grid items-center gap-x-8 gap-y-4 lg:grid-cols-[2.2fr_1fr]">
+              <Image src={image} alt={alt} width={1600} height={1034} sizes="(max-width: 1024px) 92vw, 740px" className="w-full rounded-2xl shadow-lg ring-1 ring-black/10" />
+              <figcaption><b className="text-xl">{title}</b><span className="mt-2 block leading-relaxed text-soft">{text}</span></figcaption>
             </figure>
           ))}
         </div>
 
-        <section className="grid items-center gap-8 rounded-3xl border border-line bg-card p-6 sm:p-10 md:grid-cols-2">
+        <section className="grid items-center gap-8 rounded-3xl border border-line bg-card p-6 sm:p-10 lg:grid-cols-[1fr_1.7fr]">
           <div>
             <h2 className="font-display text-3xl font-bold text-primary">{award}</h2>
             <p className="mt-4 leading-relaxed text-soft">{event}</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">{stack.map((item) => <li key={item} className="rounded-full bg-primary/8 px-3 py-1 font-mono text-xs text-primary">{item}</li>)}</ul>
           </div>
-          <a href={certificate.image} aria-label="Open the certificate full size"><Image src={certificate.image} alt={certificate.alt} width={1400} height={960} sizes="(max-width: 768px) 88vw, 500px" className="rounded-xl shadow-lg ring-1 ring-black/10" /></a>
+          <Image src={certificate.image} alt={certificate.alt} width={1400} height={960} sizes="(max-width: 1024px) 88vw, 620px" className="w-full rounded-xl shadow-lg ring-1 ring-black/10" />
         </section>
       </div>
     </Page>

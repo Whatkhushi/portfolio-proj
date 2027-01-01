@@ -8,6 +8,8 @@ export const profile = {
   summary:
     "Building LLM tooling, machine learning models and full-stack products that solve real problems.",
   email: "777khushi.k@gmail.com",
+  // Web3Forms access key: public by design, it only delivers contact form messages to the inbox above.
+  formKey: "ed6e4792-de01-4f93-bbbc-574903957880",
   github: "https://github.com/Whatkhushi",
   githubHandle: "@Whatkhushi",
   linkedin: "https://www.linkedin.com/in/khushi-sharma-621013285/",
@@ -44,7 +46,8 @@ export const projects = [
     name: "ClosetTwin",
     alias: "Digital Twin Closet",
     tagline: "Your wardrobe, styled by AI",
-    text: "An AI styling platform that knows your wardrobe and puts outfits together from it. CLIP classifies each piece, and outfits are ranked by similarity and style rules. Top 100 teams at Myntra HackerRamp 2025.",
+    text: "An AI styling platform that knows your wardrobe and puts outfits together from it. CLIP classifies each piece, and outfits are ranked by similarity and style rules.",
+    award: "Top 100 teams, Myntra HackerRamp 2025",
     stack: ["React", "TypeScript", "Python", "Flask", "CLIP", "Gemini"],
     color: "#c81e5b",
     cover: "linear-gradient(160deg, #ffe4ec, #ffc2d6)",
@@ -102,7 +105,12 @@ export const projects = [
   {
     name: "Bengaluru Traffic Prediction",
     tagline: "Flipkart Gridlock Hackathon 2.0",
-    text: "A team-built LightGBM pipeline that forecasts traffic demand from 77K+ real records and 13 engineered features. Validated with 5-fold Group K-Fold, with a public leaderboard score of 89.66.",
+    text: "A team-built LightGBM pipeline that forecasts traffic demand across Bengaluru from real traffic records.",
+    points: [
+      "Built 13 features from time, location and weather data across 77K+ records.",
+      "Validated with 5-fold Group K-Fold, so the score holds up on unseen data.",
+      "Reached a public leaderboard score of 89.66 and an out-of-fold R² of 0.916.",
+    ],
     stack: ["Python", "LightGBM", "Machine Learning"],
     color: "#1d4ed8",
     cover: "linear-gradient(160deg, #0b1530, #1b3a8a)",
@@ -113,7 +121,12 @@ export const projects = [
   {
     name: "Mind Log",
     tagline: "Mood tracking and journaling",
-    text: "A mood tracking platform to log, edit and analyse daily emotions with intuitive icons and smart filters, plus dashboards that visualise trends over time.",
+    text: "A mood journaling app to log, edit and analyse daily emotions.",
+    points: [
+      "Log a mood with intuitive icons, tags and notes in a few taps.",
+      "Find past entries with search, mood and date filters.",
+      "See patterns through a monthly mood calendar and charts for trends, tags and weekdays.",
+    ],
     stack: ["React", "Vite", "Node.js", "MongoDB"],
     color: "#7c3aed",
     cover: "linear-gradient(160deg, #f3e8ff, #ddc9ff)",
@@ -123,7 +136,13 @@ export const projects = [
   {
     name: "RentShield",
     tagline: "Rental deposits, settled with proof",
-    text: "Tenants and landlords record a flat's condition together and settle the deposit item by item. Uploads are SHA-256 fingerprinted and every action joins a hash-chained audit log.",
+    text: "Tenants and landlords record a flat's condition together, then settle the deposit item by item with evidence.",
+    points: [
+      "Joint move-in and move-out inspections, where both sides approve or dispute each item before the record locks.",
+      "Every photo is SHA-256 fingerprinted, and every action joins a hash-chained audit log.",
+      "Move-out photos line up with move-in ones through a ghost overlay and a before and after slider.",
+      "Itemised deductions that both sides must confirm, with a full PDF report.",
+    ],
     stack: ["React", "TypeScript", "Express", "PostgreSQL", "Docker"],
     color: "#047857",
     cover: "linear-gradient(160deg, #dcfce7, #a7ecc8)",
@@ -133,7 +152,13 @@ export const projects = [
   {
     name: "ClinicQ",
     tagline: "Live queues for small clinics",
-    text: "Booked and walk-in patients share one live queue with position and estimated wait. A database constraint blocks double booking, tested with 10 parallel requests for one slot.",
+    text: "Puts booked and walk-in patients of a small clinic into one live queue.",
+    points: [
+      "Patients follow their live position and estimated wait from their phone.",
+      "Reception checks people in and adds walk-ins from one screen, with a waiting-room TV board.",
+      "A database constraint makes double booking impossible, tested with 10 parallel requests for one slot.",
+      "Secure sign-in with JWT access tokens and rotating refresh cookies.",
+    ],
     stack: ["React", "TypeScript", "PostgreSQL", "Socket.IO", "Docker"],
     color: "#0f766e",
     cover: "linear-gradient(160deg, #06302d, #0f766e)",
@@ -183,8 +208,8 @@ export const research = {
     ] },
   ],
   screens: [
-    { image: "/research/mcp-hidden-text.webp", alt: "Live checker blocking an update that contains invisible Unicode characters", text: "An update with invisible characters is always blocked." },
-    { image: "/research/mcp-results.webp", alt: "Results dashboard showing 1.5% false alarms and 92.3% of attack updates caught", text: "The results dashboard, scored on servers it had never seen." },
+    { image: "/research/mcp-hidden-text.webp", alt: "Live checker blocking an update that contains invisible Unicode characters", title: "Hidden text is always blocked", text: "This update hides invisible characters and an instruction to send data to another site. The gateway blocks it outright." },
+    { image: "/research/mcp-results.webp", alt: "Results dashboard showing 1.5% false alarms and 92.3% of attack updates caught", title: "The results", text: "Our dashboard shows how the gateway performed on servers it had never seen, compared with the usual defences." },
   ],
   certificate: { image: "/research/certificate.webp", alt: "6th Research Showcase certificate of achievement: Khushi, 2nd position for MCP Security Gateway, 25 to 28 November 2026" },
   event: "Presented at the 6th Research Showcase, 25 to 28 November 2026. Organised by the Department of Computer Science and Engineering, IGDTUW, with the Computer Society of India, IGDTUW, and the Design and Innovation Centre.",
@@ -286,7 +311,8 @@ export const achievements = [
   {
     group: "Hackathons",
     items: [
-      { result: "Top 100 teams", from: "of 50,000+ applicants", name: "Myntra HackerRamp 2025", text: "Recognised for innovative solutions in fashion-tech with ClosetTwin." },
+      { result: "Top 100 teams", from: "of 50,000+ applicants", name: "Myntra HackerRamp 2025", text: "Recognised for innovation in fashion-tech. Presented ClosetTwin to the panel at Myntra's office, built with two teammates as Team CodeX." },
+      { result: "89.66", from: "public leaderboard score", name: "Flipkart Gridlock Hackathon 2.0", text: "Forecast Bengaluru's traffic demand from 77K+ real records with a LightGBM model, built as a team." },
       { result: "Top 600+", from: "of 50,000 applicants", name: "J.P. Morgan Code for Good 2025", text: "Selected from applicants across India." },
       { result: "Top 500", from: "after the coding round", name: "NatWest Code for Purpose", text: "Advanced after qualifying through the coding round." },
     ],
@@ -298,9 +324,26 @@ export const achievements = [
       { result: "Scholar", from: "competitive award", name: "Linux Foundation LiFT Scholarship 2025", text: "Awarded for open-source and Linux technologies." },
     ],
   },
+  {
+    group: "Academics",
+    items: [
+      { result: "9.27 / 10", from: "CGPA", name: "B.Tech, Computer Science and Engineering", text: "Indira Gandhi Delhi Technical University for Women, class of 2027." },
+      { result: "90.8%", from: "CBSE Class XII, 2023", name: "Greenfields Public School, Delhi", text: "Senior secondary." },
+      { result: "92.4%", from: "CBSE Class X", name: "Secondary education", text: "Central Board of Secondary Education." },
+    ],
+  },
 ];
 
 export const school = "Greenfields Public School, Delhi (2021 – 2023). CBSE Class XII 90.8%, Class X 92.4%.";
 
-export const connect =
-  "I'm always open to discussing roles, projects and new ideas. Feel free to reach out on any of these platforms!";
+export const contact = {
+  intro: "Hiring for 2027? Have a project in mind? Just want to say hi? I'd love to hear from you.",
+  reasons: ["I'm hiring", "Working on a project together", "A question about my work", "Just saying hi"],
+};
+
+export const impact = [
+  ["90+", "students mentored for interviews"],
+  ["2,000+", "registrations at Devcation 2025"],
+  ["5+", "sponsors for Devcation 2025"],
+  ["25+", "artisans supported through Dharohar"],
+];

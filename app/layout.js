@@ -1,5 +1,4 @@
 import { Hanken_Grotesk, Inter, JetBrains_Mono, Noto_Sans_Devanagari } from "next/font/google";
-import Connect from "@/components/Connect";
 import Dock from "@/components/Dock";
 import Header from "@/components/Header";
 import { intro, profile } from "@/content/site";
@@ -31,14 +30,8 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <div className="bg-grid pointer-events-none fixed inset-0" aria-hidden="true" />
         <Header />
-        <main className="relative">
-          {children}
-          <Connect />
-        </main>
-        <footer className="relative border-t border-line px-4 pt-16 pb-32 text-center">
-          <p className="bg-linear-to-r from-indigo-500 via-violet-500 to-pink-500 bg-clip-text pb-2 font-display text-2xl font-bold text-transparent sm:text-5xl">Thanks for visiting my portfolio!</p>
-          <p className="mt-4 text-sm font-medium">Designed and built by {profile.name}</p>
-        </footer>
+        <main className="relative">{children}</main>
+        <footer className="relative mt-16 border-t border-line px-4 pt-7 pb-28 text-center text-sm font-medium text-soft">Thanks for visiting. Designed and built by {profile.name}.</footer>
         <Dock />
       </body>
     </html>

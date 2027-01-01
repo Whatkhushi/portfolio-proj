@@ -52,7 +52,7 @@ export default function About() {
           </div>
         </div>
       </section>
-      <section className="mx-auto mt-24 max-w-5xl px-4 md:px-8">
+      <section className="mx-auto mt-16 max-w-5xl px-4 md:px-8">
         <Title>Skills</Title>
   <div className="grid gap-4 sm:grid-cols-2">
           {skills.map(([group, items]) => (
@@ -63,7 +63,7 @@ export default function About() {
           ))}
         </div>
       </section>
-      <section className="mx-auto mt-24 max-w-4xl px-4">
+      <section className="mx-auto mt-16 max-w-4xl px-4">
         <Title>Ask Me Anything</Title>
         <Terminal />
       </section>
