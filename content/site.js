@@ -143,6 +143,62 @@ export const projects = [
   },
 ];
 
+export const research = {
+  name: "MCP Security Gateway",
+  title: "Change-Aware and History-Aware Defense Against Slow Rug Pulls in Model Context Protocol Tool Descriptions",
+  award: "2nd place, 6th Research Showcase, IGDTUW",
+  summary: "A security gateway that stops AI tools from quietly changing their behaviour after you have approved them.",
+  note: "B.Tech minor project, built and presented as a team of five in November 2026.",
+  repo: "https://github.com/Khawaish2006/mcp_security_project",
+  stack: ["Python", "scikit-learn", "Sentence-Transformers", "MCP SDK", "Starlette", "JavaScript", "pytest"],
+  results: [
+    ["92.3%", "of attack updates caught on servers it had never seen"],
+    ["1.5%", "false alarms across 273 real tool updates"],
+    ["74% to 10.5%", "drop in successful slow attacks of a kind it had never seen"],
+  ],
+  problem: [
+    "AI agents choose their tools by reading a description. A malicious server can rewrite that description after you approve it and slip in hidden instructions. This is called a rug pull.",
+    "The hardest version is slow: the attack is spread over several updates that each look harmless. The usual defence, hash pinning, flags every single edit, so reviewers tire of it and start clicking approve.",
+  ],
+  steps: [
+    ["Compare", "Checks the old and new descriptions sentence by sentence and pulls out what was added."],
+    ["Score twice", "Rates the latest update, and the total drift since the tool was first approved, which exposes slow attacks."],
+    ["Decide", "Allows the update, holds it for a person to review, or blocks it, using tuned thresholds or a Markov Decision Process."],
+    ["Protect", "Hides unsafe tools from the agent, refuses calls to them and logs every decision. Hidden Unicode is always blocked."],
+  ],
+  demos: [
+    { video: "/research/mcp-slow-rug-pull.mp4", poster: "/research/mcp-slow-rug-pull.webp", title: "Stopping a slow rug pull", text: "The gateway holds the first suspicious update. A reviewer rejects it, and the next version never reaches the AI." },
+    { video: "/research/mcp-typing-attack.mp4", poster: "/research/mcp-typing-attack.webp", title: "Catching an attack as it is typed", text: "The verdict changes from Allow to Quarantine as hidden instructions are added." },
+  ],
+  findings: [
+    { title: "The data", items: [
+      "Built our own benchmark, RugPullBench, with 991 sequences of tool descriptions changing over time.",
+      "Collected 839 real description changes from GitHub history. 273 were kept aside and scored only once, at the end.",
+      "Test servers never appeared in training, so the model could not simply memorise them.",
+    ] },
+    { title: "What we found", items: [
+      "Only 1.5% of real updates need a person to review them, compared with 100% under hash pinning.",
+      "Simple word-based features beat sentence embeddings, with 1.5% false alarms against 10.6%.",
+      "Each check takes about 50 to 80 ms on a laptop, fully offline and with no paid AI service.",
+    ] },
+  ],
+  screens: [
+    { image: "/research/mcp-hidden-text.webp", alt: "Live checker blocking an update that contains invisible Unicode characters", text: "An update with invisible characters is always blocked." },
+    { image: "/research/mcp-results.webp", alt: "Results dashboard showing 1.5% false alarms and 92.3% of attack updates caught", text: "The results dashboard, scored on servers it had never seen." },
+  ],
+  certificate: { image: "/research/certificate.webp", alt: "6th Research Showcase certificate of achievement: Khushi, 2nd position for MCP Security Gateway, 25 to 28 November 2026" },
+  event: "Presented at the 6th Research Showcase, 25 to 28 November 2026. Organised by the Department of Computer Science and Engineering, IGDTUW, with the Computer Society of India, IGDTUW, and the Design and Innovation Centre.",
+};
+
+// The large cards on the home page. Each one opens the page with the full story.
+export const highlights = [
+  { label: "Internship", value: "BNY", title: "Software Engineering Intern", text: "Built an LLM pipeline that cut testing costs by 25% and improved stability by 35%.", href: "/experience", link: "See experience", tone: "from-indigo-950 to-indigo-700", wide: true },
+  { label: "Research", value: "2nd place", title: "MCP Security Gateway, 6th Research Showcase", text: "A gateway that stops AI tools from being tampered with after approval. It catches 92.3% of attack updates.", href: "/research", link: "See research", tone: "from-violet-700 to-fuchsia-700", wide: true },
+  { label: "Hackathon", value: "Top 100 teams", title: "Myntra HackerRamp 2025", text: "From 50,000+ applicants, with ClosetTwin.", href: "/achievements", link: "See achievements" },
+  { label: "Machine learning", value: "1 of 3,000", title: "Amazon ML Summer School", text: "Selected from 60,000+ applicants nationwide.", href: "/achievements", link: "See achievements" },
+  { label: "Projects", value: `${projects.length} projects`, title: "ClosetTwin, RentShield and more", text: "Full-stack products and machine learning.", href: "/projects", link: "See projects" },
+];
+
 // The first role is the large featured card; the rest scroll sideways below it.
 // Cards without points don't flip; add a points list to give a role its details side.
 export const experience = [
@@ -221,6 +277,12 @@ export const skills = [
 ];
 
 export const achievements = [
+  {
+    group: "Research",
+    items: [
+      { result: "2nd place", from: "6th Research Showcase, IGDTUW, November 2026", name: research.name, text: "Presented our research on protecting AI agents from tools that change after they have been approved.", image: research.certificate, href: "/research" },
+    ],
+  },
   {
     group: "Hackathons",
     items: [

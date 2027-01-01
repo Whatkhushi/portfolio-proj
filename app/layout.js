@@ -1,4 +1,7 @@
 import { Hanken_Grotesk, Inter, JetBrains_Mono, Noto_Sans_Devanagari } from "next/font/google";
+import Connect from "@/components/Connect";
+import Dock from "@/components/Dock";
+import Header from "@/components/Header";
 import { intro, profile } from "@/content/site";
 import "./globals.css";
 
@@ -12,9 +15,9 @@ const title = `${profile.name} | ${profile.role}`;
 
 export const metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
-  title,
+  title: { default: title, template: `%s | ${profile.name}` },
   description: `${intro.greeting} ${intro.line}`,
-  openGraph: { title, description: profile.summary, type: "website", url: "/" },
+  openGraph: { title, description: profile.summary, type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -23,10 +26,20 @@ const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}document.
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${hanken.variable} ${mono.variable} ${indic.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${hanken.variable} ${mono.variable} ${indic.variable}`}>
       <body className="font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {children}
+        <div className="bg-grid pointer-events-none fixed inset-0" aria-hidden="true" />
+        <Header />
+        <main className="relative">
+          {children}
+          <Connect />
+        </main>
+        <footer className="relative border-t border-line px-4 pt-16 pb-32 text-center">
+          <p className="bg-linear-to-r from-indigo-500 via-violet-500 to-pink-500 bg-clip-text pb-2 font-display text-2xl font-bold text-transparent sm:text-5xl">Thanks for visiting my portfolio!</p>
+          <p className="mt-4 text-sm font-medium">Designed and built by {profile.name}</p>
+        </footer>
+        <Dock />
       </body>
     </html>
   );

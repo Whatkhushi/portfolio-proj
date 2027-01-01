@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { about, achievements, experience, profile, projects, school, skills } from "@/content/site";
+import { about, achievements, experience, profile, projects, research, school, skills } from "@/content/site";
 
 const bullets = (items) => items.map((item) => `- ${item}`).join("\n");
 
@@ -9,8 +9,9 @@ const roles = (items) => items.map((e) => [`${e.role.join(" ")}, ${e.org} (${e.d
 
 const answers = [
   { name: "about", words: ["about", "who", "yourself", "khushi", "intro"], text: () => `${profile.name}, ${profile.role}.\n${profile.summary}\n${about.locationNote} at ${about.degree.school}, ${about.location}.` },
-  { name: "experience", words: ["experience", "intern", "work", "bny", "job", "bank", "acm", "research", "vrikshit"], text: () => roles(experience.filter((e) => /intern/i.test(e.role.join(" ")))) },
+  { name: "experience", words: ["experience", "intern", "work", "bny", "job", "bank", "acm", "vrikshit"], text: () => roles(experience.filter((e) => /intern/i.test(e.role.join(" ")))) },
   { name: "projects", words: ["project", "built", "build", "portfolio"], text: () => `${bullets(projects.map((p) => `${p.name}: ${p.tagline}`))}\nType a project name to read more.` },
+  { name: "research", words: ["research", "mcp", "security", "gateway", "showcase", "paper", "rug"], text: () => `${research.name}: ${research.summary}\n- ${research.award}\n${bullets(research.results.map(([value, label]) => `${value} ${label}`))}\n${research.repo}` },
   { name: "skills", words: ["skill", "tech", "stack", "language", "tool", "framework"], text: () => bullets(skills.map(([group, items]) => `${group}: ${items.join(", ")}`)) },
   { name: "achievements", words: ["achievement", "award", "hackathon", "win", "won", "scholar", "myntra", "amazon", "natwest", "morgan"], text: () => bullets(achievements.flatMap((g) => g.items).map((a) => `${a.result} (${a.from}): ${a.name}`)) },
   { name: "leadership", words: ["leader", "mentor", "volunteer", "gdg", "enactus", "outreach", "community"], text: () => roles(experience.filter((e) => !/intern/i.test(e.role.join(" ")))) },
@@ -19,7 +20,7 @@ const answers = [
 ];
 
 const commands = answers.map((a) => a.name).join(", ");
-const welcome = `Welcome to ${profile.name}'s portfolio terminal. Ask about projects, experience, skills, or how to get in touch. Type "help" for all commands.`;
+const welcome = `Welcome to ${profile.name}'s portfolio terminal. Ask about projects, experience, research, skills, or how to get in touch. Type "help" for all commands.`;
 
 function reply(input) {
   const query = input.toLowerCase();

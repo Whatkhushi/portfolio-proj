@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Briefcase, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { experience } from "@/content/site";
-import Title from "./Title";
 
 function Waves({ colors, id }) {
   const [base, mid, light] = colors;
@@ -25,13 +24,13 @@ function Waves({ colors, id }) {
 function Featured({ item }) {
   const { role, org, orgNote, dates, background, results, points, stack } = item;
   return (
-    <article className="relative mx-auto mt-8 w-[min(92vw,1000px)] overflow-hidden rounded-3xl text-white shadow-[0_30px_60px_-20px_rgb(49_46_129/0.65)] ring-2 ring-primary/50 ring-offset-4 ring-offset-paper">
+    <article className="relative mx-auto mt-2 w-[min(92vw,1000px)] overflow-hidden rounded-3xl text-white shadow-[0_30px_60px_-20px_rgb(49_46_129/0.65)] ring-2 ring-primary/50 ring-offset-4 ring-offset-paper">
       <Waves colors={background} id="featured" />
       <div className="absolute inset-0 bg-[#0f0f2e]/60" />
       <div className="relative grid gap-8 p-6 sm:p-10 md:grid-cols-[1fr_1.35fr] md:gap-12">
         <div className="flex flex-col">
           <p className="flex items-center gap-2 text-sm font-semibold text-indigo-200"><Briefcase className="h-4 w-4" aria-hidden="true" />{dates}</p>
-          <h3 className="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">{org}</h3>
+          <h2 className="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">{org}</h2>
           <p className="mt-2 text-xl leading-snug font-bold">{role.join(" ")}</p>
           <p className="mt-1 text-sm text-white/80">{orgNote}</p>
           <dl className="mt-7 grid grid-cols-2 gap-3 md:mt-auto">
@@ -121,10 +120,9 @@ export default function Experience() {
 
   const arrow = "flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-primary shadow-sm transition hover:bg-primary/10 disabled:opacity-35";
   return (
-    <section id="experience" className="mb-24 scroll-mt-10 overflow-hidden">
-      <Title className="mb-3">Experience</Title>
+    <section className="overflow-hidden">
       <Featured item={featured} />
-      <h3 className="mt-16 px-4 text-center font-display text-2xl font-bold">More Experience</h3>
+      <h2 className="mt-16 px-4 text-center font-display text-2xl font-bold">More Experience</h2>
       <p className="mt-1 px-4 text-center text-sm font-medium text-soft">Swipe or use the arrows to see more</p>
       <div className="mx-auto mt-2 max-w-[1400px] mask-[linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
         <ul

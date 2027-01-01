@@ -1,7 +1,8 @@
-export default function Title({ children, className = "mb-8 sm:mb-12" }) {
+export default function Title({ children, as: Heading = "h2", className = "mb-8 sm:mb-12" }) {
+  const size = Heading === "h1" ? "text-5xl md:text-7xl" : "text-4xl sm:text-5xl md:text-6xl";
   return (
-    <div className={`text-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl ${className}`}>
-      <h2 className="title"><i /><i /><i /><span>{children}</span></h2>
+    <div className={`text-center ${size} ${className}`}>
+      <Heading className="title"><i /><i /><i /><span>{children}</span></Heading>
     </div>
   );
 }
