@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CircleCheck, Send } from "lucide-react";
-import { contact, profile } from "@/content/site";
+import { contact, gmail, profile } from "@/content/site";
 
 const field = "mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-base text-white placeholder:text-white/55 focus:ring-2 focus:ring-violet-300 focus:outline-none";
 const label = "block text-sm font-semibold text-white";
@@ -52,7 +52,7 @@ export default function ContactForm() {
         <button disabled={status === "sending"} className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-8 py-3 font-bold text-indigo-950 transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto"><Send className="h-5 w-5" />{status === "sending" ? "Sending…" : "Send message"}</button>
         <p className="text-sm empty:hidden" role="status">
           {status === "sent" ? <span className="flex items-center gap-2 font-semibold text-emerald-300"><CircleCheck className="h-5 w-5 shrink-0" aria-hidden="true" />Message sent. Thank you!</span>
-            : status === "error" ? <span className="text-rose-200">That didn&apos;t send. Please try again, or email <a className="font-semibold underline" href={`mailto:${profile.email}`}>{profile.email}</a>.</span>
+            : status === "error" ? <span className="text-rose-200">That didn&apos;t send. Please try again, or email <a className="font-semibold underline" href={gmail} target="_blank" rel="noopener noreferrer">{profile.email}</a>.</span>
             : null}
         </p>
       </div>

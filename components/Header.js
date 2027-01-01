@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { profile } from "@/content/site";
+import { gmail, profile } from "@/content/site";
 import { GitHubIcon, GmailIcon, LinkedInIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 
 const link = "flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-primary/15";
-const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`;
 
 export default function Header() {
   const [now, setNow] = useState(null);
@@ -34,7 +33,7 @@ export default function Header() {
       <nav className="flex gap-1 sm:gap-2" aria-label="Links and theme">
         <a className={link} href={profile.github} aria-label="GitHub" title="GitHub"><GitHubIcon className="h-5 w-5" /></a>
         <a className={link} href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkedInIcon className="h-5 w-5" /></a>
-        <a className={link} href={gmail} aria-label="Email me on Gmail" title="Gmail"><GmailIcon className="h-5 w-5" /></a>
+        <a className={link} href={gmail} target="_blank" rel="noopener noreferrer" aria-label="Email me on Gmail" title="Gmail"><GmailIcon className="h-5 w-5" /></a>
         <ThemeToggle className={link} />
       </nav>
     </header>

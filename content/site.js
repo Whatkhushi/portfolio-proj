@@ -16,6 +16,9 @@ export const profile = {
   tags: ["Full Stack", "AI / ML", "LLMs"],
 };
 
+// Opens a new Gmail message with the address and subject filled in, instead of the computer's default mail app.
+export const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(`Hello ${profile.name}, from your portfolio`)}`;
+
 export const intro = {
   greeting: "Hey, I'm Khushi, a software engineer who builds, learns and ships.",
   line: "I build full-stack applications, LLM-powered tooling and machine learning models.",
